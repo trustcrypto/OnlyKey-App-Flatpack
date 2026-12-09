@@ -97,7 +97,7 @@ Steps:
 
   Copy the resulting `generated-sources.json` into this repo.
 
-- In `io.onlykey.OnlyKey-App.yaml` update the OnlyKey-App tag and commit, and
+- In `io.onlykey.OnlyKey-App.yaml` update the OnlyKey-App commit, and
   the NWJS archive url and sha256 if the `nw` version changed. Checksums are in
   `https://dl.nwjs.io/vX.Y.Z/SHASUMS256.txt`.
 
@@ -124,7 +124,13 @@ Steps:
 - NWJS only publishes x86_64 builds for Linux so the flatpak is x86_64 only.
 - The udev rule can't be installed from inside a flatpak, it has to be set up on
   the host (a copy is shipped in `/app/share/onlykey`).
-- The app's own update check and login autostart are not flatpak aware.
+- The source is pinned to a commit on OnlyKey-App master rather than the v6.0.0
+  tag. The tag predates the Flatpak aware updater and the Post-Quantum Vault
+  rename. Move it back to a tag once there is one that has them.
+- `setup-account-count.patch` fixes the account count in guided setup. Drop it
+  once it is fixed upstream.
+- NWJS 0.104.1 starts on X11 even in a Wayland session, so the launcher passes
+  `--ozone-platform=wayland` when `WAYLAND_DISPLAY` is set.
 
 ## License
 
