@@ -10,7 +10,8 @@ command: start-onlykey-app
 separate-locales: false
 finish-args:
   - --share=ipc
-  - --socket=x11
+  - --socket=wayland
+  - --socket=fallback-x11
   - --share=network
   - --filesystem=home
   - --talk-name=org.freedesktop.Notifications
@@ -44,8 +45,10 @@ modules:
     sources:
       - type: git
         url: https://github.com/trustcrypto/OnlyKey-App.git
-        tag: v6.0.0
-        commit: 142fae3bcc01a4d2d2b36d56ab9ea0dfd07ca617
+        commit: 3cb2633e0b358157937ece1199d294be5ca5778c
+        dest: onlykey-app
+      - type: patch
+        path: setup-account-count.patch
         dest: onlykey-app
       - type: archive
         url: https://dl.nwjs.io/v0.104.1/nwjs-v0.104.1-linux-x64.tar.gz
