@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v6.0.0]
+
+### Changed
+
+- OnlyKey v6.0.0, now a Vite build on NWJS 0.104.1
+- Runtime 26.08 with the node22 extension and Electron2 base app (zypak)
+- Upstream now has a `package-lock.json` and we no longer need the
+  npm-installer fork, so all the patches are gone
+- Built from OnlyKey-App master (3cb2633) instead of the v6.0.0 tag, for the
+  Post-Quantum Vault rename and the Flatpak aware updater. The in-app update
+  check is off in the sandbox and "Open at login" runs `flatpak run`
+- Wayland socket with X11 as fallback, the launcher passes
+  `--ozone-platform=wayland` on a Wayland session
+- Dropped `--socket=system-bus` and `--socket=pulseaudio`
+- Launcher writes the show request to a temp dir when `~/.config` isn't writable
+
+### Fixed
+
+- Guided setup said the key was set up to store 24 accounts after skipping the
+  second profile (`setup-account-count.patch`)
+
+### Added
+
+- Metainfo, screenshot and 16/48/128 icons
+
 ## [v5.5.0+2]
 
 ## Fixed
@@ -34,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First release
 - OnlyKey v5.5.0
 
-[unreleased]: https://github.com/Ian2020/io.onlykey.OnlyKey-App/compare/v5.5.0%2B2...HEAD
+[unreleased]: https://github.com/trustcrypto/OnlyKey-App-Flatpack/compare/v6.0.0...HEAD
+[v6.0.0]: https://github.com/trustcrypto/OnlyKey-App-Flatpack/releases/tag/v6.0.0
 [v5.5.0+1]: https://github.com/Ian2020/io.onlykey.OnlyKey-App/releases/tag/v5.5.0%2B1
 [v5.5.0+2]: https://github.com/Ian2020/io.onlykey.OnlyKey-App/releases/tag/v5.5.0%2B2
